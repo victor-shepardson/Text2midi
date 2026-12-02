@@ -47,8 +47,8 @@ class CaptionDataset(Dataset):
     def __len__(self):
         return len(self.captions)
 
-    def __getitem__(self, idx):
-        return self.captions[idx]
+    def __getitem__(self, index):
+        return self.captions[index]
 
 def custom_collate_fn(batch):
     captions = [item['caption'] for item in batch]
@@ -137,7 +137,7 @@ class PositionalEncoding(nn.Module):
         Examples:
             >>> output = pos_encoder(x)
         """
-        x = x + self.pe[:x.size(0), :]
+        x = x + self.pe[:x.size(0), :]  # ty: ignore[not-subscriptable]
         return self.dropout(x)
 
 
@@ -452,7 +452,7 @@ class Transformer(Module):
             # assert max_index < 21634, "tgt_fin contains index out of range. Adjust n_vocab or fix tgt_fin indices."
             tgt = tgt_fin
             if self.use_moe:
-                output, _ = self.froward(src, src_mask, tgt, memory_mask=None,                                
+                output, _ = self.forward(src, src_mask, tgt, memory_mask=None,                                
                                 memory_key_padding_mask=None,
                                 tgt_is_causal=True, memory_is_causal=False)
             else:

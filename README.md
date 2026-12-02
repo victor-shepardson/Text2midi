@@ -74,6 +74,14 @@ generated_midi = r_tokenizer.decode(output_list)
 generated_midi.dump_midi("output.mid")
 ```
 
+With newer miditok versions (3.0.4+), the pickled tokenizer above fails to decode (`'TokenizerConfig' object has no attribute 'use_velocities'`). `text2midi.pretrained` loads the checkpoint with an equivalent tokenizer built for the installed miditok (same tokens, same ids):
+
+```python
+from text2midi.pretrained import load_pretrained
+
+model, r_tokenizer, tokenizer = load_pretrained()  # device: cuda, else mps, else cpu
+```
+
 ## Installation
 
 As a uv project (e.g. a workspace member), the inference dependencies are declared in `pyproject.toml`; training dependencies are in the `train` extra:
